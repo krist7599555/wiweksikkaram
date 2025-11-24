@@ -1,27 +1,28 @@
-<section class="prose">
-  <h1>
-    บทความล่าสุด
-    <%= link_to "จาก Dek-D", "https://writer.dek-d.com/Wiweksikkaram/writer/view.php?id=2485901" %>
-  </h1>
+<h1 class="mt-8">
+  บทความล่าสุด
+  <%= link_to "จาก Dek-D", "https://writer.dek-d.com/Wiweksikkaram/writer/view.php?id=2485901" %>
+</h1>
 
+<ul class="space-y-6">
   <% @posts.each do |post| %>
-    <li>
-      <div class="flex w-[min(100%,800px)]">
-        <div> 
-          <%= post["chapter"] %>
-          <%= link_to post["title"].gsub(/ลำดับตอนที่ #\d+ : /, ""), "/post/#{post["chapter"]}" %>
+    <li class="block hover:bg-neutral-100 p-4 rounded-lg transition-colors -mx-4">
+      <div class="flex flex-wrap gap-4 items-baseline">
+        <div class="font-mono text-neutral-400 text-sm">
+          #<%= post["chapter"] %>
         </div>
 
-        <div class="ml-auto opacity-70 whitespace-nowrap">
+        <div class="flex-1">
+          <%= link_to post["title"].gsub(/ลำดับตอนที่ #\d+ : /, ""), "/post/#{post["chapter"]}", class: "text-lg font-medium text-neutral-900 hover:text-red-700" %>
+        </div>
+
+        <div class="text-sm text-neutral-500 whitespace-nowrap">
           <%= post["date"] %>
 
-          <% begin %>
-            (
-            <%= DateUtils.thai_date_from_now post["date"] %>
-            )
-          <% end %>
+          <span class="ml-2 text-neutral-400">
+            (<%= DateUtils.thai_date_from_now post["date"] %>)
+          </span>
         </div>
       </div>
     </li>
   <% end %>
-</section>
+</ul>
