@@ -1,5 +1,9 @@
-<div>
-  <div class="mb-4 text-sm"><%= link_to "กลับหน้าหลัก", "/" %></div>
+<% content_for :title, @post["title"] %>
+
+<div class="prose">
+  <div class="mb-4 text-sm underline text-red-700">
+    <%= link_to "กลับหน้าหลัก", "/" %>
+  </div>
 
   <h1><%= @post["title"] %></h1>
 
