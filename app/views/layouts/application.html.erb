@@ -28,6 +28,8 @@
       content="<%= content_for(:description) || "เทศนาจากอาจารย์วิชัย กัมมสุทโธ สถานปฏิบัติธรรมวิเวกสิกขาราม อำเภอพล จังหวัดขอนแก่น" %>"
     >
 
+    <meta property="og:image" content="<%= request.base_url %>/og-image.png">
+
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="<%= request.original_url %>">
@@ -40,6 +42,11 @@
     <meta
       property="twitter:description"
       content="<%= content_for(:description) || "เทศนาจากอาจารย์วิชัย กัมมสุทโธ สถานปฏิบัติธรรมวิเวกสิกขารam อำเภอพล จังหวัดขอนแก่น" %>"
+    >
+
+    <meta
+      property="twitter:image"
+      content="<%= request.base_url %>/og-image.png"
     >
 
     <link rel="canonical" href="<%= request.original_url %>">
