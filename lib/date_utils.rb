@@ -9,7 +9,7 @@ THAI_MONTHS = {
 module DateUtils
   def self.parse_thai_date(thai_date_string)
     # 1. Split the string (e.g., ["25", "มี.ค.", "68"])
-    parts = thai_date_string.split
+    parts = thai_date_string.gsub("อัปเดตล่าสุด ", "").split
     day = parts[0].to_i
     thai_month = parts[1]
     # Assuming two-digit year is Buddhist Era (B.E. 25XX)
