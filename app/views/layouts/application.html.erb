@@ -2,7 +2,47 @@
 
 <html>
   <head>
-    <title><%= content_for(:title) || "Wiweksikkaram" %></title>
+    <title><%= content_for(:title) || "รวมคำสอนวิเวกสิกขาราม" %></title>
+
+    <meta
+      name="description"
+      content="<%= content_for(:description) || "เทศนาจากอาจารย์วิชัย กัมมสุทโธ สถานปฏิบัติธรรมวิเวกสิกขาราม อำเภอพล จังหวัดขอนแก่น" %>"
+    >
+
+    <meta
+      name="keywords"
+      content="ธรรมะ, วิเวกสิกขาราม, อาจารย์วิชัย, กัมมสุทโธ, ปฏิบัติธรรม, ขอนแก่น, อำเภอพล"
+    >
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= request.original_url %>">
+
+    <meta
+      property="og:title"
+      content="<%= content_for(:title) || "รวมคำสอนวิเวกสิกขาราม" %>"
+    >
+
+    <meta
+      property="og:description"
+      content="<%= content_for(:description) || "เทศนาจากอาจารย์วิชัย กัมมสุทโธ สถานปฏิบัติธรรมวิเวกสิกขาราม อำเภอพล จังหวัดขอนแก่น" %>"
+    >
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="<%= request.original_url %>">
+
+    <meta
+      property="twitter:title"
+      content="<%= content_for(:title) || "รวมคำสอนวิเวกสิกขาราม" %>"
+    >
+
+    <meta
+      property="twitter:description"
+      content="<%= content_for(:description) || "เทศนาจากอาจารย์วิชัย กัมมสุทโธ สถานปฏิบัติธรรมวิเวกสิกขารam อำเภอพล จังหวัดขอนแก่น" %>"
+    >
+
+    <link rel="canonical" href="<%= request.original_url %>">
 
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
