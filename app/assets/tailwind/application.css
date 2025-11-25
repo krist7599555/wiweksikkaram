@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import 'tw-prose';
 @custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Required theme variables for tw-prose */
   --tw-prose-body: var(--color-gray-700);
