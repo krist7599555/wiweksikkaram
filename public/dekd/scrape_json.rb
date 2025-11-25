@@ -56,7 +56,7 @@ puts "Starting process for chapters #{START_CHAPTER} to #{END_CHAPTER}..."
       content: doc.css("#story-content p").map { |p|
         ("<p>" + (p&.text || "") + "</p>")
           .gsub("&ZeroWidthSpace;", "")
-          .tr("๰๪๵๲๯๭๳๮๥๦๨๹๸๴๷๫๱๬", "ฌฆฑฏซฉฏชกขคตดฐณงญจ")
+          .tr("๰๪๵๲๯๭๳๮๥๦๨๹๸๴๷๫๱๬๶", "ฌฆฑฏซฉฏชกขคตดฐณงญจฒ")
       }.join
     }
     
