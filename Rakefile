@@ -3,22 +3,22 @@
 require_relative "config/application"
 Rails.application.load_tasks
 
-IMAGE    = "wiwek"
+IMAGE = "wiwek"
 REGISTRY = "registry.deploys.app/wiweksikkaram"
-REMOTE   = "#{REGISTRY}/#{IMAGE}"
+REMOTE = "#{REGISTRY}/#{IMAGE}"
 
 def arch
   `arch`.include?("arm64") ? "arm64" : "amd64"
 end
 
-task(:dev)        { sh "bin/dev" }
-task(:format)     { sh "standard:fix" }
+task(:dev) { sh "bin/dev" }
+task format: ["standard:fix"]
 task(:inc_version) { sh "echo $(( $(cat .deploys-version) + 1 )) > .deploys-version" }
 task(:dockerfile) { sh "bin/rails g dockerfile --cache --root --sqlite3 --nproc 4" }
 
-task build:  "podman:build"
-task run:    "podman:run"
-task push:   "podman:push"
+task build: "podman:build"
+task run: "podman:run"
+task push: "podman:push"
 task deploy: %w[podman:build_amd64 podman:login podman:push]
 
 namespace :podman do

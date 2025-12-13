@@ -10,5 +10,10 @@
   "tailwindCSS.includeLanguages": {
     "plaintext": "html",
     "erb": "html"
-  }
+  },
+  "[ruby]": {
+    "editor.defaultFormatter": "testdouble.vscode-standard-ruby",
+    "editor.formatOnSave": true,
+  },
+  "standardRuby.mode": "enableViaGemfile",
 }

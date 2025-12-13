@@ -1,0 +1,11 @@
+fix: true               # default: false
+parallel: true          # default: false
+format: progress        # default: Standard::Formatter
+ruby_version: 3.4       # default: RUBY_VERSION
+default_ignores: false  # default: true         # default: false
+
+ignore:                 # default: []
+  - 'vendor/**/*'
+
+plugins:                # default: []
+  - standard-rails
