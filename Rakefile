@@ -36,7 +36,7 @@ namespace :podman do
   end
 
   task :push do
-    sh "podman tag #{IMAGE}:#{arch} #{REMOTE}"
+    sh "podman tag #{IMAGE}:amd64 #{REMOTE}"
     sh "podman push #{REMOTE}"
   end
 
