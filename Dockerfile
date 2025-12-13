@@ -46,6 +46,7 @@ RUN --mount=type=cache,target=/var/cache/apt \
 COPY Gemfile Gemfile.lock vendor ./
 
 RUN --mount=type=cache,id=bundle-cache,sharing=locked,target=/usr/local/bundle/cache \
+    gem install bundler -v 4.0.0.beta2 && \
     bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     # -j 1 disable parallel compilation to avoid a QEMU bug: https://github.com/rails/bootsnap/issues/495
@@ -89,5 +90,6 @@ ENV PORT=3000
 # https://github.com/basecamp/thruster
 ENV HTTP_PORT=3001
 ENV TARGET_PORT=3000
+VOLUME /rails/storage
 # 
 CMD ["./bin/thrust", "./bin/rails", "server"]
