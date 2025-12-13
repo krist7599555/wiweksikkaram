@@ -82,7 +82,6 @@ ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
 # Start server via Thruster by default, this can be overwritten at runtime
 # puma 3000, Thruster HTTP front on 3001
-EXPOSE 3000 
 EXPOSE 3001
 
 ENV PORT=3000
@@ -91,5 +90,7 @@ ENV PORT=3000
 ENV HTTP_PORT=3001
 ENV TARGET_PORT=3000
 VOLUME /rails/storage
+RUN chown -R rails:rails /rails/tmp
+RUN chmod -R 777 /rails/tmp
 # 
 CMD ["./bin/thrust", "./bin/rails", "server"]
