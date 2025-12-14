@@ -45,6 +45,7 @@ namespace :podman do
   task :push do
     sh "podman tag #{IMAGE}:amd64 #{REMOTE}"
     sh "podman push #{REMOTE}"
+    sleep 5
     puts "Pushed version #{DeploysVersion.version} to #{REMOTE}"
   end
 
