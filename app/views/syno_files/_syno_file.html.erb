@@ -2,8 +2,4 @@
   <%= render 'syno_files/syno_file_title', syno_file: syno_file %>
   <%= render 'syno_files/syno_file_player', syno_file: syno_file %>
 
-  <details>
-    <summary>DETAIL</summary>
-    <pre class="overflow-scroll bg-black/50 rounded-2xl p-4"><code><%= JSON.pretty_generate(syno_file.as_json).gsub(/[",}]|(^  )|({\n)/, "") %></code></pre>
-  </details>
 </div>

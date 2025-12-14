@@ -38,17 +38,15 @@ class SynoFile
   end
 
   def self.to_csv(files)
-    headers = ["syno_id", "folder", "path", "size", "type"]
+    headers = ["syno_id", "full_path", "size_byte"]
     i = 1
     CSV.generate(write_headers: true, headers: headers) do |csv|
       files.each do |file|
         # raise "File not found" unless file.exist?
         csv << [
           "syno_%03d" % i,
-          File.basename(File.dirname(file.path)),
           file.path,
-          file.metadata[:size],
-          file.metadata[:type]
+          file.metadata[:size]
         ]
         i += 1
       end

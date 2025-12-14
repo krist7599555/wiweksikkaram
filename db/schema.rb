@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_14_161400) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_14_215631) do
   create_table "administrators", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email"
@@ -27,13 +27,14 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_14_161400) do
     t.date "date"
     t.string "deprecated_id"
     t.string "detail"
-    t.string "full_path"
+    t.string "full_path", null: false
     t.string "location"
     t.string "schedule_time"
-    t.integer "size_byte", limit: 8
+    t.integer "size_byte", limit: 8, null: false
     t.string "syno_id"
     t.string "title"
     t.datetime "updated_at", null: false
+    t.index ["full_path"], name: "index_syno_files_on_full_path", unique: true
     t.index ["syno_id"], name: "index_syno_files_on_syno_id"
   end
 end

@@ -1,7 +1,11 @@
 <div>
   <div>
     <b><%= syno_file.title %></b>
-    <%= link_to "🗂️ #{syno_file.size_mb}", syno_file.direct_link, class: "link" %>
+    <% begin %>
+      <%= link_to "🗂️ #{syno_file.size_mb}", syno_file.direct_link, class: "link" %>
+    <% rescue %>
+      LINK ERROR
+    <% end %>
   </div>
   <div class="text-sm opacity-50">
     <%= syno_file.date %>
@@ -12,3 +16,8 @@
     <%= syno_file.detail %>
   </div>
 </div>
+
+<details>
+  <summary>DETAIL</summary>
+  <pre class="overflow-scroll bg-black/50 rounded-2xl p-4"><code><%= JSON.pretty_generate(syno_file.as_json).gsub(/[",}]|(^  )|({\n)/, "") %></code></pre>
+</details>

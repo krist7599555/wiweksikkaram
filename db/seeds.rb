@@ -33,8 +33,9 @@ require "csv"
 
 CSV.read("./script/syno_merged.csv", headers: true).each do |row|
   attrs = row.to_h.symbolize_keys
-  SynoFile.find_or_create_by(syno_id: attrs[:syno_id]) do |f|
-    f.assign_attributes(attrs.except(:id, :created_at, :updated_at).slice(
+  upsert_attrs = attrs
+    .except(:id, :created_at, :updated_at)
+    .slice(
       :syno_id,
       :date,
       :title,
@@ -44,8 +45,11 @@ CSV.read("./script/syno_merged.csv", headers: true).each do |row|
       :location,
       :size_byte,
       :schedule_time
-    ))
-  end
+    )
+  SynoFile.upsert(
+    upsert_attrs,
+    unique_by: :full_path
+  )
 end
 
 puts "SynoFile.count = #{SynoFile.count}"
