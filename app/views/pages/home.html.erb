@@ -1,5 +1,23 @@
 <%= render 'shared/hero' %>
 
+<!-- Hero Section -->
+<%= render 'shared/new_post' %>
+
+<!-- Blog Posts Grid -->
+<section id="posts" class="max-w-7xl mx-auto px-6 py-16">
+  <h3 class="text-3xl font-bold text-primary mb-8 text-center">
+    บทความล่าสุด
+  </h3>
+
+  <div class="grid md:grid-cols-3 gap-8">
+    <!-- Blog Card Example -->
+    <%= render 'shared/card', title: "การเริ่มต้นทำสมาธิขั้นพื้นฐาน", desc: "เรียนรู้วิธีฝึกสมาธิสำหรับผู้เริ่มต้นเพื่อความสงบใจและการพัฒนาจิตใจ", tags: "meditation,zen", img: "https://images.pexels.com/photos/1278952/pexels-photo-1278952.jpeg" %>
+    <%= render 'shared/card', title: "หลักการวิเวกสิกขารามในชีวิตประจำวัน", desc: "วิธีนำหลักธรรมะและความสงบมาปรับใช้ในชีวิตประจำวันอย่างเรียบง่าย", tags: "buddhism,temple", img: "https://images.pexels.com/photos/35067827/pexels-photo-35067827.jpeg" %>
+    <%= render 'shared/card', title: "บทสวดมนต์และการทำจิตใจให้สงบ", desc: "รวมบทสวดมนต์และเทคนิคทำจิตใจให้สงบเพื่อลดความเครียดและความวิตกกังวล", tags: "nature,peace" , img: "https://images.pexels.com/photos/33323227/pexels-photo-33323227.jpeg" %>
+  </div>
+</section>
+
+
 <!-- Random Paragraph -->
 <section class="px-6 py-12 max-w-3xl mx-auto">
   <p class="mb-4">

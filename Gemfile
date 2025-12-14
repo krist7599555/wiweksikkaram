@@ -69,3 +69,5 @@ gem "trestle", "~> 0.10.1"
 gem "httparty", "~> 0.23.2"
 
 gem "colorize", "~> 1.1"
+
+gem "inline_svg", "~> 1.10"

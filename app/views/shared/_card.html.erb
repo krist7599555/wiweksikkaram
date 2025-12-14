@@ -1,0 +1,26 @@
+<div class="card bg-base-100 border border-accent/50">
+  <figure class="aspect-4/3">
+    <%= image_tag img, alt: tags, class: "size-full", style: "object-fit: cover" %>
+  </figure>
+
+  <div class="card-body">
+    <h2 class="card-title">
+      <%= title %>
+      <div class="badge badge-secondary">NEW</div>
+    </h2>
+
+    <p><%= desc %></p>
+
+    <div class="card-actions justify-end">
+      <% if !tags.blank? %>
+        <% for tag in tags.split(",") %>
+          <div class="badge badge-outline"><%= tag.strip %></div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="card-actions justify-end">
+      <button class="btn">อ่านต่อ →</button>
+    </div>
+  </div>
+</div>
