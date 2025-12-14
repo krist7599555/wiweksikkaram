@@ -1,8 +1,23 @@
 #!/bin/bash -e
 
+echo "------- entrypoint -------"
+echo "Starting Docker entrypoint script..."
+
 # If running the rails server then create or migrate existing database
 if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+  
+  echo "Rails db:prepare"
   ./bin/rails db:prepare
+  echo "Rails db:prepare DONE"
+  echo "----------------"
+
+  echo "Rails db:seed"
+  ./bin/rails db:seed
+  echo "Rails db:seed DONE"
 fi
+
+echo "End Docker entrypoint script"
+echo "----------------------------"
+echo ""
 
 exec "${@}"

@@ -9,3 +9,6 @@ ignore:                 # default: []
 
 plugins:                # default: []
   - standard-rails
+
+Style/RescueModifier:
+  Enabled: false

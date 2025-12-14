@@ -35,5 +35,9 @@ module AtomRails
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+    config.after_initialize do
+      Rails.logger.info "Rails server has successfully initialized!"
+      Rails.logger.info ".deploys-version: #{`cat .deploys-version`.strip.red}"
+    end
   end
 end
