@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  syno_id: MyString
+  date: 2025-12-14
+  title: MyString
+  deprecated_id: MyString
+  detail: MyString
+  full_path: MyString
+  location: MyString
+  size_byte: 1
+  schedule_time: MyString
+
+two:
+  syno_id: MyString
+  date: 2025-12-14
+  title: MyString
+  deprecated_id: MyString
+  detail: MyString
+  full_path: MyString
+  location: MyString
+  size_byte: 1
+  schedule_time: MyString

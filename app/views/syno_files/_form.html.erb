@@ -1,0 +1,97 @@
+<%= form_with(model: syno_file, class: "contents") do |form| %>
+  <% if syno_file.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(syno_file.errors.count, "error") %> prohibited this syno_file from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% syno_file.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :syno_id %>
+    <%= form.text_field :syno_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:syno_id].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:syno_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :date %>
+    <%= form.date_field :date, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:date].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:date].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:title].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:title].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :deprecated_id %>
+    <%= form.text_field :deprecated_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:deprecated_id].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:deprecated_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :detail %>
+    <%= form.text_field :detail, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:detail].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:detail].any?}] %>
+  </div>
+
+  <div class="my-5 flex items-center gap-2">
+    <%= form.label :exist %>
+    <%= form.checkbox :exist, class: ["block shadow-sm rounded-md border order-first h-5 w-5", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:exist].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:exist].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :file_name %>
+    <%= form.text_field :file_name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:file_name].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:file_name].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :filetype %>
+    <%= form.text_field :filetype, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:filetype].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:filetype].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :folder %>
+    <%= form.text_field :folder, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:folder].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:folder].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :folder_name %>
+    <%= form.text_field :folder_name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:folder_name].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:folder_name].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :full_path %>
+    <%= form.text_field :full_path, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:full_path].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:full_path].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :location %>
+    <%= form.text_field :location, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:location].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:location].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :quickconnect_link %>
+    <%= form.textarea :quickconnect_link, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:quickconnect_link].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:quickconnect_link].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :size_byte %>
+    <%= form.number_field :size_byte, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:size_byte].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:size_byte].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :size_human %>
+    <%= form.text_field :size_human, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:size_human].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:size_human].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :schedule_time %>
+    <%= form.text_field :schedule_time, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": syno_file.errors[:schedule_time].none?, "border-red-400 focus:outline-red-600": syno_file.errors[:schedule_time].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>

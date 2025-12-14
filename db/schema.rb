@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_13_222516) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_14_161400) do
   create_table "administrators", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email"
@@ -20,5 +20,20 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_13_222516) do
     t.string "remember_token"
     t.datetime "remember_token_expires_at"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "syno_files", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "date"
+    t.string "deprecated_id"
+    t.string "detail"
+    t.string "full_path"
+    t.string "location"
+    t.string "schedule_time"
+    t.integer "size_byte", limit: 8
+    t.string "syno_id"
+    t.string "title"
+    t.datetime "updated_at", null: false
+    t.index ["syno_id"], name: "index_syno_files_on_syno_id"
   end
 end

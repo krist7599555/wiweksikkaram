@@ -1,0 +1,14 @@
+<% content_for :title, "Syno files" %>
+
+
+<div class="container mx-auto p-6">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="flex justify-between items-center">
+    <%= link_to "New syno file", new_syno_file_path, class: "hidden btn" %>
+  </div>
+  
+  <%= render 'syno_files/syno_file_table', syno_files: @syno_files %>
+</div>

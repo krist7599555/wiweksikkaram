@@ -1,6 +1,6 @@
 class PagesController < ApplicationController
   def home
-    # console
+    @syno_files = SynoFile.order(date: :desc).limit(12)
   end
 
   def console

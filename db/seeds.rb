@@ -28,3 +28,24 @@ end
 
 puts "Administrator.all"
 puts Administrator.all.map { |admin| " - #{admin.id}) #{admin.email} (#{admin.password or "[FILTERED]"}) [#{admin.first_name} #{admin.last_name}]" }
+
+require "csv"
+
+CSV.read("./script/syno_merged.csv", headers: true).each do |row|
+  attrs = row.to_h.symbolize_keys
+  SynoFile.find_or_create_by(syno_id: attrs[:syno_id]) do |f|
+    f.assign_attributes(attrs.except(:id, :created_at, :updated_at).slice(
+      :syno_id,
+      :date,
+      :title,
+      :deprecated_id,
+      :detail,
+      :full_path,
+      :location,
+      :size_byte,
+      :schedule_time
+    ))
+  end
+end
+
+puts "SynoFile.count = #{SynoFile.count}"

@@ -1,0 +1,14 @@
+<div>
+  <div>
+    <b><%= syno_file.title %></b>
+    <%= link_to "🗂️ #{syno_file.size_mb}", syno_file.direct_link, class: "link" %>
+  </div>
+  <div class="text-sm opacity-50">
+    <%= syno_file.date %>
+    <%= syno_file.schedule_time %>
+    <% if syno_file.location %>
+      @<%= syno_file.location %>  
+    <% end %>
+    <%= syno_file.detail %>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<table id="syno_files" class="table w-fit mx-auto">
+  <thead>
+    <tr>
+      <th colspan="3">
+        <h1 class="font-bold text-4xl -ml-1">ไฟล์ทั้งหมด
+        </h1>
+        <%= link_to "รับ cookie ก่อน จึงจะโหลดได้", "https://gofile.me/5RQhT/LfWerntKv", class: "link text-sm", target: "_blank" %>
+      </th>
+    </tr>
+    <tr>
+      <th>Id</th>
+      <th>Title</th>
+      <th>Player</th>
+    </tr>
+  </thead>
+  <% if syno_files.any? %>
+    <tbody>
+      <% syno_files.each do |syno_file| %>
+        <tr>
+          <td><%= syno_file.id %></td>
+          <td><%= render 'syno_files/syno_file_title', syno_file: syno_file %></td>
+          <td><%= render 'syno_files/syno_file_player', syno_file: syno_file %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  <% else %>
+    <p class="text-center my-10">No syno files found.</p>
+  <% end %>
+</table>
