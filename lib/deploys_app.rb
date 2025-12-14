@@ -53,7 +53,8 @@ module DeploysApp
 
     # @return [Deployment] self
     def wait_ready
-      sleep 1 until ready?
+      sleep 1 while ready? # wait shutdown
+      sleep 1 until ready? # wait bootup
       self
     end
 
