@@ -23,12 +23,7 @@ class SynoFile
   end
 
   def to_url
-    SynoScript::CONN
-      .build_request(:get) { |req|
-        req.url Syno.download_link(path)
-        req.options.on_data = proc { |chunk, size, env| puts "Received #{size} bytes" }
-      }
-      .to_env(SynoScript::CONN).url
+    Syno.download_link(path)
   end
 
   def to_s
@@ -38,25 +33,24 @@ class SynoFile
 
   def exist?
     puts "check file: #{@path}"
-    response = SynoScript::CONN.head(to_url("download"))
+    response = SynoScript::CONN.head(to_url)
     response.success?
   end
 
   def self.to_csv(files)
-    headers = ["folder", "name", "path", "size_human", "size", "type", "link", "exist"]
+    headers = ["syno_id", "folder", "path", "size", "type"]
+    i = 1
     CSV.generate(write_headers: true, headers: headers) do |csv|
       files.each do |file|
-        raise "File not found" unless file.exist?
+        # raise "File not found" unless file.exist?
         csv << [
+          "syno_%03d" % i,
           File.basename(File.dirname(file.path)),
-          file.name,
           file.path,
-          file.metadata[:size_human],
           file.metadata[:size],
-          file.metadata[:type],
-          file.to_url("open"),
-          true
+          file.metadata[:type]
         ]
+        i += 1
       end
     end
   end
@@ -87,7 +81,6 @@ class SynoFolder
     }
 
     @entires = arr
-      .slice(0, 3)
       .map do |f|
         if f["isdir"]
           SynoFolder.new(path: f["path"]).load
@@ -118,12 +111,12 @@ class SynoFolder
   end
 end
 
-puts SynoFolder
-  .new(path: "/พระธรรมเทศนา_พระวิชัย_กัมมสุทโธ")
-  .load
-
-# SynoFolder
+# puts SynoFolder
 #   .new(path: "/พระธรรมเทศนา_พระวิชัย_กัมมสุทโธ")
-#   .load.flat
-#   .then { |files| SynoFile.to_csv(files) }
-#   .then { |csv| File.write("syno_filelist.csv", csv) }
+#   .load
+
+SynoFolder
+  .new(path: "/พระธรรมเทศนา_พระวิชัย_กัมมสุทโธ")
+  .load.flat
+  .then { |files| SynoFile.to_csv(files) }
+  .then { |csv| File.write("syno_filelist.csv", csv) }
