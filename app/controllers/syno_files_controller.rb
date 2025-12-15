@@ -12,48 +12,50 @@ class SynoFilesController < ApplicationController
   def show
   end
 
+  CHUNK_SIZE = 16_384
   def stream
     file = SynoFile.find(params[:id])
     url = file.direct_link
     range_header = request.headers["Range"]
     from, to = parse_range(file.size_byte, range_header)
 
-    if range_header.present?
-      matches = range_header.match(/bytes=(\d+)-(\d*)/)
-      from = matches[1].to_i
-      to = matches[2].present? ? matches[2].to_i : to
-    end
-
     response.headers["Content-Type"] = "audio/mpeg"
     response.headers["Accept-Ranges"] = "bytes"
     response.headers["Content-Range"] = "bytes #{from}-#{to}/#{file.size_byte}"
     response.headers["Content-Length"] = (to - from + 1).to_s
     response.headers["Cache-Control"] = "no-cache"
-    response.status = range_header.present? ? 206 : 200
-
-    # ถ้า HEAD → return headers
-    return if request.head?
+    response.status = 206
 
     # self.response_body = Enumerator.new do |y|
     conn = Faraday.new do |f|
+      f.response :raise_error
       f.adapter Faraday.default_adapter
     end
 
-    begin
-      conn.get(url) do |req|
-        req.headers["Range"] = "bytes=#{from}-#{to}"
-        req.headers["Cookie"] = Syno::COOKIE
-        req.options.on_data = proc do |chunk, _|
-          response.stream.write(chunk)
+    buffer = +""
+
+    conn.get(url) do |req|
+      req.headers["Range"] = "bytes=#{from}-#{to}"
+      req.headers["Cookie"] = Syno::COOKIE
+
+      req.options.on_data = proc do |chunk, _|
+        buffer << chunk
+
+        while buffer.bytesize >= CHUNK_SIZE
+          response.stream.write(buffer.byteslice(0, CHUNK_SIZE))
+          buffer = buffer.byteslice(CHUNK_SIZE..-1) || +""
         end
       end
-    rescue ActionController::Live::ClientDisconnected
-      Rails.logger.info "Client disconnected"
-    rescue => e
-      Rails.logger.error "Streaming error: #{e.message}"
-    ensure
-      response.stream.close
     end
+
+    # flush leftover bytes
+    response.stream.write(buffer) unless buffer.empty?
+  rescue ActionController::Live::ClientDisconnected
+    Rails.logger.info "Client disconnected"
+  rescue => e
+    Rails.logger.error "Streaming error: #{e.message}"
+  ensure
+    response.stream.close unless response.stream.closed?
   end
 
   # GET /syno_files/new
