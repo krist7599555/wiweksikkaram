@@ -18,7 +18,11 @@
 </section>
 
 <section class="mx-auto p-6 gap-6 w-fit">
-  <%= render 'syno_files/syno_file_table', syno_files: @syno_files %>
+  <% begin %>
+    <%= render 'syno_files/syno_file_table', syno_files: @syno_files %>
+  <% rescue %>
+    ERROR TABLE
+  <% end %>
   <%= link_to "ฟังเพิ่มเติม", syno_files_url, class: "btn btn-primary btn-lg col-span-full w-fit mx-auto rounded-full" %>
 </section>
 

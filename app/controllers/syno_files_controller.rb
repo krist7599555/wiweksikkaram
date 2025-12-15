@@ -1,6 +1,8 @@
 class SynoFilesController < ApplicationController
   before_action :set_syno_file, only: %i[show edit update destroy]
 
+  include ActionController::Live
+
   # GET /syno_files
   def index
     @syno_files = SynoFile.order(date: :desc)
@@ -13,11 +15,8 @@ class SynoFilesController < ApplicationController
   def stream
     file = SynoFile.find(params[:id])
     url = file.direct_link
-
     range_header = request.headers["Range"]
-
-    from = 0
-    to = file.size_byte - 1
+    from, to = parse_range(file.size_byte, range_header)
 
     if range_header.present?
       matches = range_header.match(/bytes=(\d+)-(\d*)/)
@@ -25,31 +24,36 @@ class SynoFilesController < ApplicationController
       to = matches[2].present? ? matches[2].to_i : to
     end
 
-    length = to - from + 1
-
-    response.status = 206
     response.headers["Content-Type"] = "audio/mpeg"
     response.headers["Accept-Ranges"] = "bytes"
     response.headers["Content-Range"] = "bytes #{from}-#{to}/#{file.size_byte}"
-    response.headers["Content-Length"] = length.to_s
+    response.headers["Content-Length"] = (to - from + 1).to_s
     response.headers["Cache-Control"] = "no-cache"
+    response.status = range_header.present? ? 206 : 200
 
-    self.response_body = Enumerator.new do |y|
-      conn = Faraday.new do |f|
-        f.adapter Faraday.default_adapter
-      end
+    # ถ้า HEAD → return headers
+    return if request.head?
 
+    # self.response_body = Enumerator.new do |y|
+    conn = Faraday.new do |f|
+      f.adapter Faraday.default_adapter
+    end
+
+    begin
       conn.get(url) do |req|
         req.headers["Range"] = "bytes=#{from}-#{to}"
         req.headers["Cookie"] = Syno::COOKIE
         req.options.on_data = proc do |chunk, _|
-          y << chunk
+          response.stream.write(chunk)
         end
       end
+    rescue ActionController::Live::ClientDisconnected
+      Rails.logger.info "Client disconnected"
+    rescue => e
+      Rails.logger.error "Streaming error: #{e.message}"
+    ensure
+      response.stream.close
     end
-  rescue => e
-    Rails.logger.error e.message
-    response.stream.close
   end
 
   # GET /syno_files/new
@@ -101,5 +105,19 @@ class SynoFilesController < ApplicationController
   # Only allow a list of trusted parameters through.
   def syno_file_params
     params.expect(syno_file: [:syno_id, :date, :title, :deprecated_id, :detail, :exist, :file_name, :filetype, :folder, :folder_name, :full_path, :location, :quickconnect_link, :size_byte, :size_human, :schedule_time])
+  end
+
+  private
+
+  # parse Range header
+  def parse_range(total_size, range_header)
+    from = 0
+    to = total_size - 1
+    if range_header.present?
+      matches = range_header.match(/bytes=(\d+)-(\d*)/)
+      from = matches[1].to_i
+      to = matches[2].present? ? matches[2].to_i : to
+    end
+    [from, to]
   end
 end
