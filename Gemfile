@@ -73,3 +73,6 @@ gem "colorize", "~> 1.1"
 gem "inline_svg", "~> 1.10"
 
 gem "faraday", "~> 2.14"
+
+gem "typhoeus", "~> 1.5"
+gem "faraday-typhoeus", "~> 1.1"

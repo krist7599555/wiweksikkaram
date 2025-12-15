@@ -6,7 +6,7 @@ one:
   title: MyString
   deprecated_id: MyString
   detail: MyString
-  full_path: MyString
+  full_path: MyString_one
   location: MyString
   size_byte: 1
   schedule_time: MyString
@@ -17,7 +17,49 @@ two:
   title: MyString
   deprecated_id: MyString
   detail: MyString
-  full_path: MyString
+  full_path: MyString_two
   location: MyString
   size_byte: 1
   schedule_time: MyString
+
+syno_file_1445:
+  id: 1445
+  syno_id: syno_001
+  date: 2017-03-01
+  title: การวางใจเป็นกลางในการตัดสินคดี
+  deprecated_id: 60-3-1
+  detail:
+  full_path: "/พระธรรมเทศนา_พระวิชัย_กัมมสุทโธ/2560/60-3-1- การวางใจเป็นกลางในการตัดสินคดี-1มี.ค.60(สถาบันพัฒนาฯตุลาการ).mp3"
+  location: สถาบันพัฒนาฯตุลาการ
+  size_byte: 97779461
+  schedule_time:
+  created_at: !ruby/object:ActiveSupport::TimeWithZone
+    utc: &1 2025-12-14 21:50:24.077000000 Z
+    zone: &2 !ruby/object:ActiveSupport::TimeZone
+      name: Etc/UTC
+    time: *1
+  updated_at: !ruby/object:ActiveSupport::TimeWithZone
+    utc: &3 2025-12-14 21:50:24.077000000 Z
+    zone: *2
+    time: *3
+
+syno_file_1805:
+  id: 1805
+  syno_id: syno_361
+  date: 2018-08-18
+  title: ทำวัตรเย็นสวดอัญเชิญพระธาตุพ.องค์ปฐม
+  deprecated_id:
+  detail:
+  full_path: "/พระธรรมเทศนา_พระวิชัย_กัมมสุทโธ/เสียงสวดมนต์ทำวัตรเช้าเย็น/ทำวัตรเย็นสวดอัญเชิญพระธาตุพ.องค์ปฐม-18ส.ค.61.mp3"
+  location:
+  size_byte: 32709903
+  schedule_time:
+  created_at: !ruby/object:ActiveSupport::TimeWithZone
+    utc: &1 2025-12-14 21:50:24.312000000 Z
+    zone: &2 !ruby/object:ActiveSupport::TimeZone
+      name: Etc/UTC
+    time: *1
+  updated_at: !ruby/object:ActiveSupport::TimeWithZone
+    utc: &3 2025-12-14 21:50:24.312000000 Z
+    zone: *2
+    time: *3

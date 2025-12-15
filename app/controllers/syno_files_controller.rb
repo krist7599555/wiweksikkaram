@@ -18,6 +18,8 @@ class SynoFilesController < ApplicationController
     url = file.direct_link
     range_header = request.headers["Range"]
     from, to = parse_range(file.size_byte, range_header)
+    puts "START"
+    puts "from: #{from}, to: #{to}"
 
     response.headers["Content-Type"] = "audio/mpeg"
     response.headers["Accept-Ranges"] = "bytes"
@@ -29,27 +31,38 @@ class SynoFilesController < ApplicationController
     # self.response_body = Enumerator.new do |y|
     conn = Faraday.new do |f|
       f.response :raise_error
-      f.adapter Faraday.default_adapter
+      f.adapter :typhoeus
     end
 
     buffer = +""
+    remain_byte = to - from + 1
 
     conn.get(url) do |req|
-      req.headers["Range"] = "bytes=#{from}-#{to}"
+      req.headers["Range"] = "bytes=#{from}-#{file.size_byte - 1}"
       req.headers["Cookie"] = Syno::COOKIE
 
-      req.options.on_data = proc do |chunk, _|
+      puts "connect"
+      req.options.on_data = proc do |chunk, total|
         buffer << chunk
+        puts "on_data #{chunk.size} #{chunk.bytesize} [remain=#{remain_byte}]"
 
-        while buffer.bytesize >= CHUNK_SIZE
-          response.stream.write(buffer.byteslice(0, CHUNK_SIZE))
-          buffer = buffer.byteslice(CHUNK_SIZE..-1) || +""
+        while remain_byte > 0 && buffer.bytesize >= [remain_byte, CHUNK_SIZE].min
+          need = [remain_byte, CHUNK_SIZE].min
+          puts "write [#{need}]"
+          response.stream.write(buffer.byteslice(0, need))
+          buffer = buffer.byteslice(need..-1) || +""
+          remain_byte -= need
         end
+        raise "done remain_byte" if remain_byte == 0
+        raise "too_large" if total > CHUNK_SIZE * 10
       end
     end
 
     # flush leftover bytes
-    response.stream.write(buffer) unless buffer.empty?
+    if remain_byte > 0
+      puts "Flush #{remain_byte}"
+      response.stream.write(buffer.byteslice(0, remain_byte))
+    end
   rescue ActionController::Live::ClientDisconnected
     Rails.logger.info "Client disconnected"
   rescue => e
