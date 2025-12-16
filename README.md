@@ -1,24 +1,4 @@
-# README
+# วิเวกสิกขาราม website
+using Ruby on Rails
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
-
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+![screenshot](https://github.com/user-attachments/assets/2c841ba0-139f-4ffc-ba3d-563d3575ee71)
